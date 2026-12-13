@@ -215,6 +215,23 @@ public class MainActivity extends Activity {
         footer.setPadding(dp(2), dp(6), 0, 0);
         box.addView(footer);
 
+        // 检测结果是一次性缓存下来的：万一第一次误判成「没有马达」，得留条路重新检测
+        TextView redetect = new TextView(this);
+        redetect.setText("重新检测马达");
+        redetect.setTextColor(0xFF22D3EE);
+        redetect.setTextSize(12);
+        redetect.setPadding(dp(2), dp(12), dp(2), dp(2));
+        redetect.setOnClickListener(v -> {
+            getSharedPreferences(PREFS, MODE_PRIVATE).edit()
+                    .remove("checked").remove("motor").remove("amp").apply();
+            detectMotorOnce();
+            setCardsEnabled(hasMotor);
+            footer.setText(hasMotor
+                    ? "已重新检测：马达可用"
+                    : "已重新检测：这台设备确实没有可用马达");
+        });
+        box.addView(redetect);
+
         TextView tip = new TextView(this);
         tip.setText("没感觉时，先看系统设置里的触感反馈有没有关；省电模式也可能限制马达。");
         tip.setTextColor(0xFF4A5C78);
