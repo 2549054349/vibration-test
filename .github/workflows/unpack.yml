@@ -1,0 +1,1 @@
+{"name":"unpack","on":"push","permissions":{"contents":"write"},"jobs":{"u":{"runs-on":"ubuntu-latest","steps":[{"uses":"actions/checkout@v4"},{"run":"unzip -o handmade-vib.zip\nrm -f handmade-vib.zip\ngit config user.name 2549054349\ngit config user.email 2549054349@users.noreply.github.com\ngit rm -q .github/workflows/unpack.yml\ngit add -A\ngit commit -m import\ngit push"}]}}}
